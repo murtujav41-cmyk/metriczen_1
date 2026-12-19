@@ -460,3 +460,57 @@ a:hover{color:var(--rust-deep)}
  html{scroll-behavior:auto}
  *,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+
+/* Animated, accessible multi-step booking modal */
+body.mz-modal-open{overflow:hidden}
+.mz-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:clamp(10px,3vw,32px);visibility:hidden;pointer-events:none}
+.mz-modal.open{visibility:visible;pointer-events:auto}
+.mz-modal-backdrop{position:absolute;inset:0;background:rgba(25,23,21,.62);backdrop-filter:blur(9px);opacity:0;transition:opacity .35s ease}
+.mz-modal.open .mz-modal-backdrop{opacity:1}
+.mz-modal-dialog{position:relative;width:min(720px,100%);max-height:min(92dvh,900px);overflow:auto;background:#f8f3e9;border:1px solid #d7c9b7;border-radius:8px;box-shadow:0 35px 110px rgba(0,0,0,.28);padding:clamp(20px,4vw,42px);opacity:0;transform:translateY(35px) scale(.975);transition:transform .48s cubic-bezier(.2,.8,.2,1),opacity .35s ease}
+.mz-modal.open .mz-modal-dialog{opacity:1;transform:translateY(0) scale(1)}
+.mz-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding-bottom:22px;border-bottom:1px solid #dfd4c6}
+.mz-modal-head h2{font:500 clamp(32px,5vw,48px)/.98 'Newsreader',Georgia,serif;letter-spacing:-.045em;margin:9px 0 0}
+.mz-modal-close{width:42px;height:42px;flex:0 0 42px;border:1px solid #d7cbbb;border-radius:50%;background:#fffaf2;color:#27231f;font-size:27px;line-height:1;cursor:pointer;transition:transform .2s ease,background .2s ease}
+.mz-modal-close:hover{transform:rotate(90deg);background:#eaded0}
+.mz-modal-body{padding-top:22px}
+.mz-modal-body>.panel{padding:0;border:0;box-shadow:none;background:transparent}
+.mz-modal-body .panel h3{font-size:25px;margin:12px 0 15px}
+.mz-stepper{display:flex;align-items:center;gap:12px;margin:0 0 26px}
+.mz-stepper>i{height:1px;flex:1;background:#d9cdbf}
+.mz-step{display:flex;align-items:center;gap:8px;color:#9b9083;white-space:nowrap;transition:color .25s ease}
+.mz-step b{width:31px;height:31px;display:grid;place-items:center;border:1px solid #d4c8b8;border-radius:50%;font-size:10px}
+.mz-step small{font-size:11px;font-weight:700;letter-spacing:.03em}
+.mz-step.active{color:#914d31}.mz-step.active b,.mz-step.complete b{background:#b66a43;color:white;border-color:#b66a43}
+.mz-step.complete{color:#6d7963}
+.mz-step-view{animation:mzStepIn .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes mzStepIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.mz-step-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}
+.mz-step-actions .btn{min-height:52px}
+.mz-back{border:0;background:transparent;color:#75685c;font:700 13px 'DM Sans',sans-serif;padding:12px 4px;cursor:pointer}
+.mz-back:hover{color:#914d31}
+.mz-modal-body #calendar,.mz-modal-body #slots{margin:12px 0 20px}
+.mz-modal-body #calendar{display:flex;flex-wrap:wrap;gap:8px}
+.mz-modal-body #calendar .slot,.mz-modal-body #slots .slot{min-height:43px;border:1px solid #d8cbbb;background:#fffdf8;border-radius:4px;padding:10px 13px;color:#3a332c;font:700 12px 'DM Sans',sans-serif}
+.mz-modal-body #calendar .slot.selected,.mz-modal-body #slots .slot.selected{background:#b66a43;border-color:#b66a43;color:white}
+.mz-modal-body #calendar .slot:disabled,.mz-modal-body #slots .slot:disabled{opacity:.35}
+.mz-modal-body #bookingForm{border:0;padding:0}
+.mz-modal-body #bookingForm .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mz-modal-body #bookingForm .field input,.mz-modal-body #bookingForm .field select,.mz-modal-body #bookingForm .field textarea{width:100%;min-height:49px;background:#fffdf8;border:1px solid #d8cbbb;border-radius:4px;padding:12px;font:500 14px 'DM Sans',sans-serif}
+.mz-modal-body #bookingForm .field textarea{min-height:94px}
+.mz-modal-body #bookingForm>button[type=submit]{width:100%;margin-top:16px;min-height:54px}
+.mz-modal-body #paymentStep{border-top:0;margin:0;padding:0;animation:mzStepIn .38s ease both}
+.mz-modal-body #paymentStep h3{margin:22px 0}
+.mz-modal-body #done{border:0;margin:0;padding:20px 0;animation:mzStepIn .38s ease both}
+.mz-modal-foot{margin:24px 0 0;padding-top:15px;border-top:1px solid #dfd4c6;color:#81766a;font-size:11px;letter-spacing:.04em}
+@media(max-width:560px){
+ .mz-modal{padding:0;align-items:end}
+ .mz-modal-dialog{width:100%;max-height:94dvh;border-radius:18px 18px 0 0;padding:22px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(45px)}
+ .mz-modal-head h2{font-size:34px}
+ .mz-stepper{gap:7px;margin-bottom:20px}
+ .mz-step{gap:5px}.mz-step b{width:27px;height:27px}.mz-step small{font-size:9px}
+ .mz-modal-body #bookingForm .field-grid{grid-template-columns:1fr}
+ .mz-step-actions{gap:8px}.mz-step-actions .btn{padding:0 15px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.mz-modal-dialog,.mz-modal-backdrop,.mz-step-view{transition:none!important;animation:none!important}}
