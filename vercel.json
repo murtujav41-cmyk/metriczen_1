@@ -23,7 +23,7 @@
   "rewrites": [
     {
       "source": "/dashboard",
-      "destination": "/metrics.html"
+      "destination": "/metrics"
     }
   ]
 }
