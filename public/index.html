@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/theme.css"></head><body>
 <div class="page-progress" id="pageProgress"></div>
 <header class="site-header"><div class="container nav">
-<a class="brand" href="/" aria-label="Metriczen home"><span class="brand-symbol">M<span>.</span></span><span class="brand-name">metriczen</span></a>
+<a class="brand" href="/" aria-label="Metriczen home"><img class="brand-lockup" src="/metriczen-logo.svg" alt="Metriczen · Career clarity for the digital world"></a>
 <nav class="navlinks" aria-label="Main navigation"><a href="#approach">The approach</a><a href="#about">About Vali</a><a href="#faq">FAQs</a></nav>
 <div class="nav-tools"><label class="language-label" for="siteLanguage">Language</label><select id="siteLanguage" class="language-switch" aria-label="Choose language"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select></div>
 <a class="btn btn-nav" href="#book">Book a session <span>↗</span></a>
@@ -69,7 +69,7 @@
 <section class="closing-cta"><div class="container closing-inner"><span class="eyebrow">YOUR NEXT MOVE STARTS HERE</span><h2>You don't have to figure it all out <i>alone.</i></h2><p>Bring your questions. Leave with a direction.</p><a class="btn btn-primary" href="#book">Book your 45-minute session · ₹249 ↗</a></div><div class="closing-orbit"></div></section>
 </main>
 <div class="mobile-book-rail"><div><strong>45 min · ₹249</strong><small>1:1 career guidance</small></div><a href="#book" class="btn btn-primary">Book now ↗</a></div>
-<footer class="site-footer"><div class="container footer-main"><a class="brand footer-brand" href="/"><span class="brand-symbol">M<span>.</span></span><span class="brand-name">metriczen</span></a><p>Make your next move make sense.</p><div class="footer-links"><a href="#approach">Approach</a><a href="#about">About</a><a href="#session">Session</a><a href="#faq">FAQs</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/admin.html">Mentor login</a></div></div><div class="container footer-bottom"><span>© <span id="year"></span> Metriczen · Digital Marketing with Vali</span><span>BUILT AROUND BETTER QUESTIONS.</span></div></footer>
+<footer class="site-footer"><div class="container footer-main"><a class="brand footer-brand" href="/"><img class="brand-lockup" src="/metriczen-logo-inverse.svg" alt="Metriczen · Career clarity for the digital world"></a><p>Make your next move make sense.</p><div class="footer-links"><a href="#approach">Approach</a><a href="#about">About</a><a href="#session">Session</a><a href="#faq">FAQs</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/admin.html">Mentor login</a></div></div><div class="container footer-bottom"><span>© <span id="year"></span> Metriczen · Digital Marketing with Vali</span><span>BUILT AROUND BETTER QUESTIONS.</span></div></footer>
 <script>
 const $=id=>document.getElementById(id);let selected=null,booking=null,config=null;const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));async function api(url,opts){let r=await fetch(url,opts),d=await r.json();if(!r.ok)throw Error(d.error||"Request failed");return d}
 $("year").textContent=new Date().getFullYear();
