@@ -1,5 +1,5 @@
 import { sqlClient, json, body, clean } from "../lib/db.js";
-const allowed=new Set(["page_view","booking_cta_click","booking_modal_open","date_selected","slot_selected","booking_started","booking_created","payment_submitted","booking_confirmed","booking_cancelled"]);
+const allowed=new Set(["page_view","booking_cta_click","booking_modal_open","date_selected","slot_selected","booking_started","booking_created","payment_submitted","booking_confirmed","booking_cancelled","upi_app_selected","language_selected","faq_opened","booking_details_started"]);
 export default async function handler(req,res){
  if(req.method!=="POST")return json(res,405,{error:"Method not allowed"});
  const b=body(req),event_name=clean(b.event_name,40),session_id=clean(b.session_id,80),event_id=clean(b.event_id,100);
