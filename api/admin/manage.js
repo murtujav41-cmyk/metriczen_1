@@ -11,6 +11,8 @@ export default async function handler(req,res) {
       if (!/^https:\/\/(meet\.google\.com|[\w.-]+\.zoom\.us)\//i.test(link)) return json(res,400,{error:"Enter a valid Google Meet or Zoom link"});
       const rows=await sql`UPDATE bookings SET status='confirmed',meet_link=${link},updated_at=now() WHERE id=${id} AND status='payment_submitted' RETURNING booking_code`;
       if (!rows.length) return json(res,409,{error:"Booking not found or payment reference not submitted"});
+      const eventRows=await sql`SELECT session_id FROM metric_events WHERE booking_code=${rows[0].booking_code} AND event_name='booking_created' ORDER BY created_at DESC LIMIT 1`;
+      if(eventRows.length) await sql`INSERT INTO metric_events(event_id,session_id,event_name,booking_code) VALUES (${'confirmed-'+rows[0].booking_code},${eventRows[0].session_id},'booking_confirmed',${rows[0].booking_code}) ON CONFLICT(event_id) DO NOTHING`;
       return json(res,200,{ok:true,message:"Booking confirmed. Share the meeting link with the participant."});
     }
     if (!Number.isInteger(id)||id<1) return json(res,400,{error:"Invalid booking"});
