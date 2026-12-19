@@ -37,7 +37,7 @@ let previousFocus=null;function openBooking(){previousFocus=document.activeEleme
 function setStep(n){document.querySelectorAll(".mz-step").forEach(el=>{const k=Number(el.dataset.step);el.classList.toggle("active",k===n);el.classList.toggle("complete",k<n)});$("mzStepTime").classList.toggle("hidden",n!==1);$("mzStepDetails").classList.toggle("hidden",n!==2);$("paymentStep").classList.toggle("hidden",n!==3);$("done").classList.toggle("hidden",n!==4)}$("mzNext").onclick=()=>{if(!selected){$("calendarStatus").textContent="Please choose an available date and time first.";return}setStep(2);$("mzStepDetails").querySelector("input").focus()};$("mzBackTime").onclick=()=>setStep(1);$("mzCloseTime").onclick=closeBooking;
 
 async function init(){try{config=await api("/api/payment-settings");if(!config.payment_configured){$("calendarStatus").textContent="Bookings will open after the mentor configures UPI payment details.";return}let d=await api("/api/availability");$("calendarStatus").textContent="All times are shown in India Standard Time.";d.days.forEach(day=>{let b=document.createElement("button");b.className="slot";b.textContent=day.label;b.disabled=!day.slots.some(s=>s.available);b.onclick=()=>{selected=null;document.querySelectorAll("#calendar .selected").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("slots").innerHTML="";day.slots.forEach(s=>{let x=document.createElement("button");x.className="slot";x.textContent=s.label;x.disabled=!s.available;x.onclick=()=>{selected=s.start_at;document.querySelectorAll("#slots .selected").forEach(y=>y.classList.remove("selected"));x.classList.add("selected")};$("slots").append(x)})};$("calendar").append(b)})}catch(e){$("calendarStatus").textContent=e.message}}
-$("bookingForm").onsubmit=async e=>{e.preventDefault();$("bookingError").textContent="";if(!selected){$("bookingError").textContent="Select a weekend date and time.";return}let b=Object.fromEntries(new FormData(e.target));b.start_at=selected;b.consent=!!b.consent;try{let d=await api("/api/bookings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});booking=d.booking;$("bookingCode").textContent=booking.booking_code;$("payEmail").value=b.email;$("upiDetails").textContent=`Payee: ${config.payee_name} · UPI: ${config.upi_id} · Amount: ₹99`; const upiParams=`pa=${encodeURIComponent(config.upi_id)}&pn=${encodeURIComponent(config.payee_name)}&am=99&cu=INR&tn=${encodeURIComponent(booking.booking_code)}`;
+$("bookingForm").onsubmit=async e=>{e.preventDefault();$("bookingError").textContent="";if(!selected){$("bookingError").textContent="Select a weekend date and time.";return}let b=Object.fromEntries(new FormData(e.target));b.start_at=selected;b.consent=!!b.consent;b.session_id=window.mzSessionId||"";window.mzTrack("booking_started");try{let d=await api("/api/bookings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});booking=d.booking;window.mzTrack("booking_created",{booking_code:booking.booking_code});$("bookingCode").textContent=booking.booking_code;$("payEmail").value=b.email;$("upiDetails").textContent=`Payee: ${config.payee_name} · UPI: ${config.upi_id} · Amount: ₹99`; const upiParams=`pa=${encodeURIComponent(config.upi_id)}&pn=${encodeURIComponent(config.payee_name)}&am=99&cu=INR&tn=${encodeURIComponent(booking.booking_code)}`;
 const genericUpi=`upi://pay?${upiParams}`;
 const appTargets={
   gpay:{android:"com.google.android.apps.nbu.paisa.user",ios:`gpay://upi/pay?${upiParams}`},
@@ -63,7 +63,7 @@ document.querySelectorAll(".upi-app").forEach(btn=>{
     }
   };
 });setStep(3)}catch(x){$("bookingError").textContent=x.message}};
-$("submitPayment").onclick=async()=>{try{await api("/api/payment-submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({booking_code:booking.booking_code,email:$("payEmail").value,payment_reference:$("utr").value})});setStep(4);$("doneInfo").textContent=`Booking ${booking.booking_code} · Awaiting payment verification`}catch(e){$("payError").textContent=e.message}};init();
+$("submitPayment").onclick=async()=>{try{await api("/api/payment-submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({booking_code:booking.booking_code,email:$("payEmail").value,payment_reference:$("utr").value,session_id:window.mzSessionId||""})});setStep(4);$("doneInfo").textContent=`Booking ${booking.booking_code} · Awaiting payment verification`}catch(e){$("payError").textContent=e.message}};init();
 
 <script>
 (()=> {
@@ -115,4 +115,29 @@ $("submitPayment").onclick=async()=>{try{await api("/api/payment-submit",{method
 (()=>{const root=document.querySelector('.story');if(!root)return;const panels=[...root.querySelectorAll('.story-panel')],fill=root.querySelector('.story-progress span'),path=root.querySelector('#storyPath');let ticking=false;function paint(){const r=root.getBoundingClientRect(),travel=Math.max(1,root.offsetHeight-innerHeight),p=Math.max(0,Math.min(1,-r.top/travel));const index=Math.min(3,Math.floor(p*4));panels.forEach((el,i)=>{el.classList.toggle('active',i===index);el.classList.toggle('past',i<index)});fill.style.transform='scaleY('+p+')';if(path){const len=path.getTotalLength();path.style.strokeDasharray=len;path.style.strokeDashoffset=len*(1-p)}root.style.setProperty('--story-progress',p);root.querySelector('.story-index').textContent='0'+(index+1)+' / 04';ticking=false}function onScroll(){if(!ticking){requestAnimationFrame(paint);ticking=true}}window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);paint()})();
 </script><script>
 (()=>{const root=document.querySelector('.vhs-experience');if(!root)return;const books=[...root.querySelectorAll('.vhs-book')],quote=document.getElementById('vhsQuote'),count=document.getElementById('vhsCount'),reveal=document.getElementById('vhsFormReveal');const quotes=books.map(b=>b.querySelector('.vhs-cover b').textContent);let target=0,current=0,frame=0,lastActive=-1;const clamp=v=>Math.max(0,Math.min(1,v));function readScroll(){const r=root.getBoundingClientRect(),travel=Math.max(1,root.offsetHeight-innerHeight);target=clamp(-r.top/travel);if(!frame)frame=requestAnimationFrame(animate)}function animate(){current+=(target-current)*.105;if(Math.abs(target-current)<.0007)current=target;const p=current,active=Math.min(8,Math.floor(p*9));books.forEach((b,i)=>{const local=clamp((p-i/9)/.075);b.style.setProperty('--fall',local);b.classList.toggle('vhs-active',i===active&&local<.02);b.style.setProperty('--lift',i===active&&local<.02?1:0);b.setAttribute('aria-label',`Chapter ${i+1}: ${quotes[i]}`)});if(active!==lastActive){quote.classList.add('is-changing');window.setTimeout(()=>{quote.textContent=quotes[active];quote.classList.remove('is-changing')},120);count.textContent=String(active+1).padStart(2,'0')+' — 09';lastActive=active}const revealProgress=clamp((p-.965)/.035);reveal.style.setProperty('--reveal',revealProgress);reveal.classList.toggle('is-visible',p>=.995);if(p!==target)frame=requestAnimationFrame(animate);else frame=0}window.addEventListener('scroll',readScroll,{passive:true});window.addEventListener('resize',readScroll);books.forEach((b,i)=>b.addEventListener('click',()=>window.scrollTo({top:root.offsetTop+((i+.5)/9)*(root.offsetHeight-innerHeight),behavior:'smooth'})));readScroll()})();
+</script>
+<script>
+(()=> {
+ const makeId=()=>window.crypto?.randomUUID?crypto.randomUUID().replace(/-/g,""):("xxxxxxxxxxxx4xxxyxxxxxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16)}));
+ let sid=sessionStorage.getItem("mz-session");
+ if(!sid){sid=makeId();sessionStorage.setItem("mz-session",sid)}
+ window.mzSessionId=sid;
+ const params=new URLSearchParams(location.search);
+ window.mzTrack=(name,metadata={})=>{
+  const payload={event_id:makeId(),session_id:sid,event_name:name,path:location.pathname,referrer:document.referrer||"",utm_source:params.get("utm_source")||"",utm_medium:params.get("utm_medium")||"",utm_campaign:params.get("utm_campaign")||"",utm_content:params.get("utm_content")||"",utm_term:params.get("utm_term")||"",booking_code:metadata.booking_code||"",metadata};
+  fetch("/api/track",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});
+ };
+ window.mzTrack("page_view");
+ document.addEventListener("click",e=>{
+  const a=e.target.closest('a[href="#book"]');
+  if(a)window.mzTrack("booking_cta_click",{label:(a.textContent||"").trim().slice(0,80)});
+  if(e.target.closest("#calendar .slot"))window.mzTrack("date_selected");
+  if(e.target.closest("#slots .slot"))window.mzTrack("slot_selected");
+  if(e.target.closest("#mzNext"))window.mzTrack("booking_modal_open");
+ },true);
+ const form=document.getElementById("bookingForm");
+ if(form)form.addEventListener("submit",()=>{},true);
+ const pay=document.getElementById("submitPayment");
+ if(pay)pay.addEventListener("click",()=>{});
+})();
 </script></body></html>
