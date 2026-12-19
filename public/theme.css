@@ -562,3 +562,44 @@ body.mz-modal-open{overflow:hidden}
  body{padding-bottom:66px}.footer{padding-bottom:90px}
 }
 @media(max-width:390px){.conversion-strip{font-size:8px}.conversion-strip>div:first-child{max-width:55%}.strip-cta{font-size:8px}}
+
+
+/* Mobile landscape hero: keep the headline, CTA and shelf in separate zones */
+@media (max-width: 900px) and (orientation: landscape) {
+  .vhs-experience{height:420svh}
+  .vhs-sticky{height:100svh;min-height:0}
+  .vhs-topline{top:10px;font-size:7px}
+  .vhs-intro{top:9%;left:5%;right:5%;max-width:90%;text-align:center}
+  .vhs-intro .vhs-eyebrow{font-size:8px}
+  .vhs-intro h1{font-size:clamp(34px,7.2vw,58px);line-height:.82;margin:8px auto;max-width:16ch}
+  .hero-lead{font-size:clamp(11px,1.8vw,14px);line-height:1.35;max-width:48ch;margin:8px auto 0}
+  .hero-actions{justify-content:center;gap:10px;margin-top:10px}
+  .hero-actions .btn{width:auto;min-height:38px;padding:0 18px;font-size:11px}
+  .hero-assurance{font-size:8px;line-height:1.25}
+  .vhs-hint{display:none}
+  .vhs-shelf-scene{top:59%;height:23svh;min-height:112px;max-height:170px;perspective:900px}
+  .vhs-books{gap:2px}
+  .vhs-book{height:78%;flex-basis:clamp(24px,4.8vw,38px);width:clamp(24px,4.8vw,38px)}
+  .vhs-book.vhs-active{height:100%;flex-basis:min(31vw,190px);width:min(31vw,190px)}
+  .vhs-book.vhs-active .vhs-spine{width:clamp(24px,4.8vw,38px)}
+  .vhs-spine{padding:6px 2px}
+  .vhs-spine strong{font-size:6px}
+  .vhs-spine small{font-size:4px}
+  .vhs-cover{padding:10px}
+  .vhs-book.vhs-active .vhs-cover b{font-size:clamp(17px,3vw,23px)}
+  .vhs-caption{left:5%;right:5%;bottom:7%;grid-template-columns:42px minmax(0,1fr);gap:8px;padding-top:8px}
+  .vhs-caption span{font-size:7px}
+  .vhs-caption p{font-size:clamp(14px,2.2vw,19px)}
+  .vhs-footer{bottom:6px;font-size:6px}
+  .mobile-book-rail{display:none!important}
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .vhs-sticky{min-height:720px}
+  .vhs-intro{top:7%;left:20px;right:20px}
+  .vhs-intro h1{font-size:clamp(43px,11.5vw,66px);max-width:13ch}
+  .hero-lead{max-width:34ch;margin-top:13px;font-size:15px}
+  .hero-actions{margin-top:14px}
+  .hero-actions .btn{width:auto;min-height:46px;padding:0 20px;font-size:12px}
+  .vhs-shelf-scene{top:58%;height:190px}
+  .vhs-caption{bottom:8%}
+}
