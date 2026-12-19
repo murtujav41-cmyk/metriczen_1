@@ -142,4 +142,6 @@ $("submitPayment").onclick=async()=>{try{await api("/api/payment-submit",{method
  const pay=document.getElementById("submitPayment");
  if(pay)pay.addEventListener("click",()=>{});
 })();
+</script><script>
+(()=>{const revealNodes=document.querySelectorAll('.head,.card,.about>*,.pricebox>*,.booking>*,.faq details');revealNodes.forEach((el,i)=>{el.setAttribute('data-reveal','');el.style.setProperty('--reveal-delay',(i%3)*90+'ms')});if(!('IntersectionObserver'in window)){revealNodes.forEach(el=>el.classList.add('is-in'));return}const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});revealNodes.forEach(el=>io.observe(el));})();
 </script></body></html>
