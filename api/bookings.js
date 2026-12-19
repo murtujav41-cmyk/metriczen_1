@@ -18,7 +18,7 @@ export default async function handler(req,res) {
     const sql=sqlClient();
     await sql`UPDATE bookings SET status='expired',updated_at=now() WHERE status='pending_payment' AND created_at < now()-interval '30 minutes'`;
     const rows=await sql`INSERT INTO bookings (booking_code,full_name,email,phone,city,education,current_status,preferred_language,knowledge_level,goals,start_at) VALUES (${booking_code},${full_name},${email},${phone},${city},${education},${current_status},${preferred_language},${knowledge_level},${goals},${start_at}) RETURNING booking_code,start_at,status`;
-    return json(res,201,{booking:rows[0],message:"Your slot is held for 30 minutes. Complete the ₹99 UPI payment and submit the transaction reference."});
+    return json(res,201,{booking:rows[0],message:"Your slot is held for 30 minutes. Complete the ₹249 UPI payment and submit the transaction reference."});
   } catch(e) {
     if(String(e.message).includes("unique")) return json(res,409,{error:"This slot is no longer available, or this phone/email has already booked"});
     return json(res,500,{error:"Could not save booking"});
