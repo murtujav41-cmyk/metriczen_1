@@ -273,3 +273,10 @@ a:hover{color:var(--blue)}
 @media(prefers-reduced-motion:reduce){
  .vhs-book,.vhs-spine,.vhs-cover{transition:none!important}
 }
+
+/* Scroll interpolation and quote transitions for a calmer, continuous motion */
+.vhs-book{transition:width .48s cubic-bezier(.22,.75,.25,1),flex-basis .48s cubic-bezier(.22,.75,.25,1),height .48s cubic-bezier(.22,.75,.25,1),filter .48s ease;transform:translateY(calc(var(--fall)*260px + var(--lift)*-12px)) rotateX(calc(var(--fall)*-88deg)) rotateZ(calc(var(--fall)*((var(--book-i) - 4)*2deg))) translateZ(calc(var(--lift)*35px));}
+.vhs-caption p{opacity:1;transition:opacity .22s ease,transform .32s ease}
+.vhs-caption p.is-changing{opacity:0;transform:translateY(7px)}
+.vhs-book.vhs-active .vhs-cover,.vhs-book.vhs-active .vhs-spine{transition:transform .58s cubic-bezier(.22,.75,.25,1)}
+@media(prefers-reduced-motion:reduce){.vhs-book,.vhs-caption p{transition:none!important}}
