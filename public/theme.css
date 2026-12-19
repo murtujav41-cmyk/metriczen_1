@@ -333,3 +333,11 @@ a:hover{color:var(--blue)}
  #paymentStep .upi-apps{grid-template-columns:1fr 1fr}
  #book .panel h3{font-size:24px}
 }
+
+
+/* Final chapter only appears after the ninth book has completely fallen */
+.vhs-form-reveal{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .42s ease,visibility 0s linear .42s}
+.vhs-form-reveal.is-visible{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .42s ease,visibility 0s}
+.vhs-form-reveal .btn{pointer-events:none}
+.vhs-form-reveal.is-visible .btn{pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.vhs-form-reveal{transition:none!important}}
