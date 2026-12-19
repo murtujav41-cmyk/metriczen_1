@@ -280,3 +280,56 @@ a:hover{color:var(--blue)}
 .vhs-caption p.is-changing{opacity:0;transform:translateY(7px)}
 .vhs-book.vhs-active .vhs-cover,.vhs-book.vhs-active .vhs-spine{transition:transform .58s cubic-bezier(.22,.75,.25,1)}
 @media(prefers-reduced-motion:reduce){.vhs-book,.vhs-caption p{transition:none!important}}
+
+
+/* Booking form refinement: clear hierarchy, generous spacing, premium editorial card */
+#book{background:#e8dfd7}
+#book .booking{align-items:start}
+#book .booking aside{padding:clamp(8px,1.5vw,22px) 0}
+#book .booking aside .eyebrow{color:#a85e3c;letter-spacing:.14em}
+#book .booking aside h2{max-width:8ch;font-size:clamp(48px,5.5vw,78px);line-height:.94}
+#book .booking aside .copy{max-width:36ch;font-size:17px;line-height:1.65}
+#book .booking aside .price{font:500 clamp(54px,6vw,78px)/1 'Newsreader',Georgia,serif;color:#a85e3c;margin:26px 0 12px}
+#book .booking aside .price small{font:600 13px 'DM Sans',sans-serif;color:#75695e;letter-spacing:.04em}
+#book .panel{background:#faf7f1;border:1px solid #d6c9ba;padding:clamp(22px,3.2vw,44px);box-shadow:0 24px 70px rgba(55,39,25,.08);border-radius:4px}
+#book .panel h3{font:600 clamp(22px,2.2vw,29px)/1.15 'Newsreader',Georgia,serif;letter-spacing:-.02em;margin:26px 0 16px}
+#book .panel h3:first-child{margin-top:0}
+#calendarStatus{margin:0 0 16px;background:#eee8df;border:1px solid #e0d5c8;color:#62584d}
+#calendar{margin:12px 0}
+#book .slots{gap:9px;margin:14px 0 26px}
+#book .slot{min-height:44px;padding:10px 15px;border:1px solid #d7c9ba;background:#fffdf9;color:#342c25;border-radius:3px;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+#book .slot:hover:not(:disabled){border-color:#a85e3c;transform:translateY(-2px)}
+#book .slot.selected{background:#a85e3c;border-color:#a85e3c;color:#fff}
+#bookingForm{border-top:1px solid #ded4c9;padding-top:8px}
+#bookingForm .field-grid{gap:17px 14px}
+#bookingForm .field{margin:0}
+#bookingForm .field label,#paymentStep .field label{font:700 12px 'DM Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#65594e;margin-bottom:8px}
+#bookingForm .field input,#bookingForm .field select,#bookingForm .field textarea,#paymentStep .field input{width:100%;min-height:52px;padding:14px 15px;background:#fffdfa;border:1px solid #d9cfc4;border-radius:3px;color:#25211d;font:500 15px 'DM Sans',sans-serif;box-shadow:none;transition:border-color .2s ease,box-shadow .2s ease}
+#bookingForm .field input::placeholder,#bookingForm .field textarea::placeholder{color:#a69b8f}
+#bookingForm .field input:focus,#bookingForm .field select:focus,#bookingForm .field textarea:focus,#paymentStep .field input:focus{outline:0;border-color:#a85e3c;box-shadow:0 0 0 3px rgba(168,94,60,.12)}
+#bookingForm .field textarea{min-height:112px;resize:vertical;line-height:1.5}
+#bookingForm>.field{margin-top:18px}
+#bookingForm>label.fine{display:flex;align-items:flex-start;gap:10px;margin:20px 0;color:#71675d;font:400 12px/1.5 'DM Sans',sans-serif}
+#bookingForm>label.fine input{width:16px;height:16px;flex:0 0 16px;accent-color:#a85e3c;margin:1px 0 0}
+#bookingForm .btn,#paymentStep>.btn{width:100%;min-height:58px;margin-top:8px;background:#a85e3c!important;color:white!important;border:1px solid #a85e3c;border-radius:3px;font:700 14px 'DM Sans',sans-serif;letter-spacing:.07em;text-transform:uppercase;box-shadow:0 8px 18px rgba(112,59,35,.12)}
+#bookingForm .btn:hover,#paymentStep>.btn:hover{background:#85472f!important;transform:translateY(-2px)}
+#bookingError,#payError{font:500 13px 'DM Sans',sans-serif;margin:10px 0}
+#paymentStep,#done{border-top:1px solid #ded4c9;margin-top:22px;padding-top:12px}
+#paymentStep .notice,#done .notice{background:#eee8df;border:1px solid #dfd2c4;color:#4d4339;border-radius:3px}
+#paymentStep .upi-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#paymentStep .upi-app{min-height:48px;border-radius:3px;background:#fffdfa!important;color:#4a3b30!important;border:1px solid #d8cabc!important;font:700 13px 'DM Sans',sans-serif}
+#paymentStep .upi-app:hover,#paymentStep .upi-app:focus{border-color:#a85e3c!important;background:#f4e9df!important}
+#paymentStep .upi-app.upi-other{background:transparent!important}
+#paymentStep .field{margin-top:16px}
+#done h3{color:#426d4b}
+@media(max-width:800px){
+ #book .booking{gap:24px}
+ #book .booking aside{position:relative;top:auto}
+ #book .booking aside h2{max-width:12ch}
+ #book .panel{padding:22px 18px}
+}
+@media(max-width:560px){
+ #bookingForm .field-grid{grid-template-columns:1fr;gap:14px}
+ #paymentStep .upi-apps{grid-template-columns:1fr 1fr}
+ #book .panel h3{font-size:24px}
+}
