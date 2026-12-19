@@ -67,3 +67,46 @@ a{color:inherit;text-decoration:none;transition:color .25s}a:hover{color:var(--b
 
 /* Metriczen signature logo lockups */
 .brand-lockup{display:block;width:clamp(175px,19vw,220px);height:auto;max-width:100%}.footer-brand .brand-lockup{width:220px}.brand{flex-shrink:0}.brand img{max-width:100%}@media(max-width:760px){.brand-lockup{width:clamp(145px,39vw,180px)}.footer-brand .brand-lockup{width:190px}}
+
+/* Legal pages and explicit booking consent */
+#bookingForm>label.consent-field{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:start;gap:0 11px;margin:18px 0;color:#5e6b75;font-size:11px;line-height:1.6}
+#bookingForm>label.consent-field>input{width:16px;height:16px;flex:0 0 16px;margin:3px 0 0;accent-color:var(--blue);cursor:pointer}
+#bookingForm>label.consent-field .consent-copy{display:grid;min-width:0;gap:6px}
+#bookingForm>label.consent-field .consent-links{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:10px;font-weight:800}
+#bookingForm>label.consent-field a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+#bookingForm>label.consent-field a:hover{color:var(--orange)}
+#bookingForm button:disabled,#submitPayment:disabled{opacity:.65;cursor:wait;transform:none}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible,#bookingForm>label.consent-field input:focus-visible{outline:3px solid #f0784e;outline-offset:2px}
+.legal-header{background:#fffdf8;border-bottom:1px solid #e1ded5}
+.legal-head-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.legal-head-inner img{display:block;width:190px;max-width:48vw;height:auto}
+.legal-back{font-size:11px;font-weight:800;color:var(--blue)}
+.legal-page{max-width:980px;padding-block:clamp(56px,8vw,108px)}
+.legal-intro{max-width:780px;padding-bottom:34px;border-bottom:1px solid #d8ddd6}
+.legal-intro .eyebrow{color:var(--blue)}
+.legal-intro h1{margin:12px 0 16px;font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-.075em;color:var(--night)}
+.legal-lead{max-width:64ch;font-size:clamp(15px,1.8vw,18px);line-height:1.75;color:#53616d}
+.legal-updated{margin:18px 0 0;color:#7b858d;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.legal-content{max-width:780px;padding-top:24px}
+.legal-content section{padding:22px 0;border-bottom:1px solid #dedfd8}
+.legal-content h2{margin:0 0 9px;font-size:19px;letter-spacing:-.035em;color:var(--night)}
+.legal-content p,.legal-content li{font-size:13px;line-height:1.85;color:#5e6b75}
+.legal-content p{margin:0 0 10px}
+.legal-content ul{padding-left:20px;margin:8px 0 0}
+.legal-content li+li{margin-top:5px}
+.legal-content a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.legal-footer{padding:25px 0 35px;border-top:1px solid #e1ded5;color:#7b858d;font-size:10px}
+.legal-footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){
+ .legal-head-inner{min-height:64px}
+ .legal-head-inner img{width:155px}
+ .legal-page{padding-block:48px 64px}
+ .legal-intro{padding-bottom:25px}
+ .legal-content section{padding:18px 0}
+ .legal-content h2{font-size:18px}
+ .legal-content p,.legal-content li{font-size:12px}
+ .legal-footer{padding-bottom:95px}
+}
+.mz-modal-dialog{max-height:93vh;max-height:93dvh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:760px){.mz-modal-dialog{max-height:95vh;max-height:95dvh}}
+@media(max-width:380px){.mz-stepper{gap:7px}.mz-step{gap:5px}.mz-step small{font-size:8px}.mz-step b{width:27px;height:27px}}

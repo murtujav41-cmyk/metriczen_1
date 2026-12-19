@@ -14,6 +14,6 @@ export default async function handler(req,res) {
       const slots=daySlots(y,m,day).filter(s=>Date.parse(s)>Date.now()+120000).map(start_at=>({start_at,label:fmt(start_at),available:!taken.has(start_at)}));
       if(slots.length) days.push({date:dateKey(y,m,day),label:new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"long",day:"numeric",month:"short"}).format(new Date(Date.UTC(y,m,day,6))),slots});
     }
-    return json(res,200,{days,timezone:"Asia/Kolkata",duration_minutes:45,price_inr:99});
+    return json(res,200,{days,timezone:"Asia/Kolkata",duration_minutes:45,price_inr:249});
   } catch(e){ return json(res,500,{error:"Could not load availability"}); }
 }

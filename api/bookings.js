@@ -8,7 +8,7 @@ export default async function handler(req,res) {
   const full_name=clean(b.full_name,100), email=clean(b.email,180).toLowerCase();
   const phone=clean(b.phone,30).replace(/[\s()-]/g,""), start_at=clean(b.start_at,50);
   const city=clean(b.city,100), education=clean(b.education,120), current_status=clean(b.current_status,60);
-  const preferred_language=["Telugu","Hindi","English","Both"].includes(b.preferred_language)?b.preferred_language:"Telugu";
+  const preferred_language=["Telugu","Hindi","English"].includes(b.preferred_language)?b.preferred_language:"Telugu";
   const knowledge_level=clean(b.knowledge_level,80), goals=clean(b.goals,1000);
   if(!full_name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!/^\+?[0-9]{10,15}$/.test(phone.replace(/^\+/,""))||!validSlot(start_at)) return json(res,400,{error:"Check your details and choose a valid future weekend slot"});
   if(!b.consent) return json(res,400,{error:"Please agree to the session and privacy terms"});
