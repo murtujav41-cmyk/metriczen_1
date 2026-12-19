@@ -341,3 +341,122 @@ a:hover{color:var(--blue)}
 .vhs-form-reveal .btn{pointer-events:none}
 .vhs-form-reveal.is-visible .btn{pointer-events:auto}
 @media(prefers-reduced-motion:reduce){.vhs-form-reveal{transition:none!important}}
+
+
+/* METRICZEN EXPERIENCE SYSTEM · editorial, warm, confident */
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{
+ --paper:#eee8dc;--paper-light:#f9f5ed;--ink:#211f1c;--muted:#71685f;
+ --rust:#b66a43;--rust-deep:#914d31;--rule:#d7cbbb;--blue:#315b69;
+ --line:rgba(33,31,28,.15);--pad:clamp(20px,4vw,64px);
+}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:'Newsreader',Georgia,serif;font-weight:500;letter-spacing:-.045em;line-height:.98}
+.container{width:min(1320px,calc(100% - 2*var(--pad)))}
+a{transition:color .2s ease}
+a:hover{color:var(--rust-deep)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+.nav{position:sticky;top:0;height:82px;z-index:30;background:rgba(238,232,220,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(33,31,28,.1)}
+.brand img{width:clamp(168px,18vw,230px)!important}
+.navlinks{gap:clamp(14px,2.5vw,34px);font-size:13px;font-weight:700;letter-spacing:.015em}
+.navlinks a:not(.btn){color:#5d554d}
+.navlinks a:not(.btn):hover{color:var(--rust-deep);border-color:var(--rust)}
+.btn{min-height:52px;padding:0 25px;border-radius:999px;font:700 14px 'DM Sans',sans-serif;letter-spacing:.015em;transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px) scale(1.01)}
+.btn-primary{background:var(--rust);color:#fff;box-shadow:0 8px 22px rgba(145,77,49,.15)}
+.btn-primary:hover{background:var(--rust-deep);color:#fff;box-shadow:0 12px 28px rgba(145,77,49,.2)}
+.eyebrow{color:var(--rust-deep);font:800 10px 'DM Sans',sans-serif;letter-spacing:.17em;text-transform:uppercase}
+.section{padding:clamp(76px,9vw,132px) 0}
+.section.soft{background:#e6ded2}
+.head{max-width:780px;margin-bottom:clamp(30px,4vw,58px)}
+.head h2,.about h2,.pricebox h2,.booking h2,.faq h2{font-size:clamp(40px,5.4vw,76px);line-height:.98;margin:16px 0 20px}
+.head p,.about .copy{font-size:clamp(16px,1.35vw,19px);line-height:1.7;color:#625b53}
+.cards{gap:12px}
+.card{position:relative;min-height:220px;padding:clamp(22px,2.8vw,34px);border:1px solid #d1c6b8;background:rgba(249,245,237,.58);border-radius:4px;transition:transform .28s ease,background .28s ease,border-color .28s ease}
+.card:before{content:"";display:block;width:28px;height:2px;background:var(--rust);margin-bottom:24px}
+.card:hover{transform:translateY(-4px);background:#faf6ef;border-color:#bda995}
+.card h3{font-size:clamp(24px,2.2vw,31px);line-height:1.02;margin:0 0 12px}
+.card p{font-size:15px;line-height:1.7;color:#6a6259}
+.about{gap:clamp(28px,6vw,84px)}
+.photo{border-radius:3px;box-shadow:16px 16px 0 #d7cabb}
+.about h2{max-width:14ch}
+.about .fine{display:inline-block;padding:12px 15px;border-left:2px solid var(--rust);background:rgba(249,245,237,.55);max-width:58ch}
+.pricebox{position:relative;overflow:hidden;background:#252522;border-radius:4px;padding:clamp(28px,5vw,64px);gap:35px}
+.pricebox:after{content:"";position:absolute;right:-90px;top:-180px;width:430px;height:430px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 32px rgba(255,255,255,.035),0 0 0 64px rgba(255,255,255,.025);pointer-events:none}
+.pricebox>div{position:relative;z-index:1}
+.pricebox h2{max-width:13ch;font-size:clamp(38px,5vw,68px)}
+.pricebox p{font-size:15px;color:#c9c1b6}
+.pricebox .price{font:500 clamp(52px,6vw,78px)/1 'Newsreader',Georgia,serif;color:#f0c5a7}
+.pricebox .btn{margin-top:20px;background:#f0c5a7;color:#29231f;box-shadow:none}
+.pricebox .btn:hover{background:#fff0df}
+.booking{gap:clamp(24px,5vw,72px)}
+.booking aside{top:112px}
+.booking aside h2{max-width:9ch}
+.booking aside .copy{font-size:16px;line-height:1.7;color:#645c53}
+.booking aside .price{font:500 clamp(56px,6vw,78px)/1 'Newsreader',Georgia,serif;color:var(--rust);margin:28px 0 10px}
+.booking aside .price small{font:700 11px 'DM Sans',sans-serif;color:#746b61;letter-spacing:.08em}
+.panel{background:var(--paper-light);border:1px solid #d4c8b9;border-radius:4px;padding:clamp(20px,3vw,38px);box-shadow:0 18px 55px rgba(57,43,30,.055)}
+.panel h3{font:500 clamp(23px,2.3vw,30px)/1.1 'Newsreader',Georgia,serif;margin:22px 0 15px}
+.panel h3:first-child{margin-top:0}
+#calendarStatus{margin-bottom:16px}
+#calendar .slot{font-size:13px}
+#book .slots{display:flex;flex-wrap:wrap}
+#book .slot{min-height:42px;padding:10px 14px;font:700 13px 'DM Sans',sans-serif}
+#book .slot:disabled{opacity:.38;cursor:not-allowed}
+#book .slot.selected{background:var(--rust);border-color:var(--rust);color:#fff}
+#bookingForm{border-top:1px solid #e0d6c9;padding-top:12px}
+#bookingForm .field-grid{gap:16px 13px}
+#bookingForm .field label,#paymentStep .field label{font:800 10px 'DM Sans',sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#71665b}
+#bookingForm .field input,#bookingForm .field select,#bookingForm .field textarea,#paymentStep .field input{min-height:50px;border:1px solid #d9cfc2;border-radius:3px;background:#fffdf9;padding:12px 14px;font:500 14px 'DM Sans',sans-serif;color:#27231f}
+#bookingForm .field textarea{min-height:105px}
+#bookingForm .field input:focus,#bookingForm .field select:focus,#bookingForm .field textarea:focus,#paymentStep .field input:focus{outline:0;border-color:var(--rust);box-shadow:0 0 0 3px rgba(182,106,67,.13)}
+#bookingForm>label.fine{font-size:11px;line-height:1.55;color:#766d63}
+#bookingForm>label.fine input{accent-color:var(--rust)}
+#bookingForm .btn,#paymentStep>.btn{width:100%;min-height:56px;background:var(--rust)!important;border-color:var(--rust)!important;border-radius:999px;color:white!important;font:800 13px 'DM Sans',sans-serif;letter-spacing:.06em}
+#bookingForm .btn:hover,#paymentStep>.btn:hover{background:var(--rust-deep)!important}
+#paymentStep,#done{border-top:1px solid #ded4c9;margin-top:22px;padding-top:18px}
+#paymentStep .upi-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#paymentStep .upi-app{min-height:48px;border:1px solid #d7cabb!important;border-radius:3px;background:#fffdf9!important;color:#443a31!important}
+#paymentStep .upi-app:hover{border-color:var(--rust)!important;background:#f4e9df!important}
+.faq{max-width:900px}
+.faq details{padding:20px 0;border-bottom:1px solid #d5cabc}
+.faq summary{font:500 clamp(21px,2.2vw,28px)/1.2 'Newsreader',Georgia,serif;letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font:400 22px 'DM Sans',sans-serif;color:var(--rust)}
+.faq details[open] summary:after{content:"−"}
+.faq details p{font-size:14px;line-height:1.75;color:#6a6259;padding-right:40px}
+.footer{padding:28px 0 38px;border-top:1px solid #d2c8bb;color:#71685f;font-size:12px}
+.footer a{text-decoration:none}
+.footer a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){
+ .nav{height:70px}
+ .navlinks{gap:8px}
+ .navlinks .btn{min-height:43px;padding:0 15px;font-size:12px}
+ .navlinks a:not(.btn){display:none}
+ .cards{grid-template-columns:1fr 1fr}
+ .booking aside{position:static}
+ .pricebox{display:flex;flex-direction:row;align-items:flex-end}
+}
+@media(max-width:560px){
+ :root{--pad:18px}
+ .nav{height:64px}
+ .brand img{width:145px!important}
+ .navlinks .btn{min-height:40px;padding:0 13px;font-size:11px}
+ .section{padding:64px 0}
+ .cards{grid-template-columns:1fr}
+ .card{min-height:0}
+ .photo{max-height:420px;box-shadow:9px 9px 0 #d7cabb}
+ .pricebox{display:block;padding:26px 22px}
+ .pricebox .price{margin-top:22px}
+ .pricebox .btn{width:100%}
+ .booking aside h2{font-size:48px}
+ #book .panel{padding:21px 17px}
+ #bookingForm .field-grid{grid-template-columns:1fr;gap:13px}
+ #paymentStep .upi-apps{grid-template-columns:1fr 1fr}
+ .footer{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+}
