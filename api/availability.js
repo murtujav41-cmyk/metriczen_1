@@ -2,6 +2,7 @@ import { sqlClient, json } from "../lib/db.js";
 import { istParts, daySlots, dateKey, fmt } from "../lib/slots.js";
 export default async function handler(req,res) {
   if(req.method!=="GET") return json(res,405,{error:"Method not allowed"});
+  res.setHeader("Cache-Control","no-store, no-cache, must-revalidate, max-age=0");
   try {
     const sql=sqlClient();
     await sql`UPDATE bookings SET status='expired',updated_at=now() WHERE status='pending_payment' AND created_at < now()-interval '30 minutes'`;
