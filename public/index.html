@@ -133,10 +133,12 @@ $("submitPayment").onclick=async()=>{try{await api("/api/payment-submit",{method
   if(a){window.mzTrack("booking_cta_click",{label:(a.textContent||"").trim().slice(0,80)});window.mzTrack("booking_modal_open");}
   if(e.target.closest("#calendar .slot"))window.mzTrack("date_selected");
   if(e.target.closest("#slots .slot"))window.mzTrack("slot_selected");
-  if(e.target.closest(".upi-app"))window.mzTrack("upi_app_selected",{app:e.target.closest(".upi-app").dataset.app||"other"});\n  if(e.target.closest("#faq summary"))window.mzTrack("faq_opened");
+  if(e.target.closest(".upi-app"))window.mzTrack("upi_app_selected",{app:e.target.closest(".upi-app").dataset.app||"other"});
+  if(e.target.closest("#faq summary"))window.mzTrack("faq_opened");
  },true);
  const form=document.getElementById("bookingForm");
- if(form)form.addEventListener("submit",()=>{},true);
+ if(form){let started=false;form.addEventListener("focusin",()=>{if(!started){started=true;window.mzTrack("booking_details_started")}},true)}
+ const language=document.getElementById("siteLanguage");if(language)language.addEventListener("change",()=>window.mzTrack("language_selected",{language:language.value}));
  const pay=document.getElementById("submitPayment");
  if(pay)pay.addEventListener("click",()=>{});
 })();
