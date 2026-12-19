@@ -1,0 +1,11 @@
+{
+  "name": "metriczen",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vercel dev" },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.1"
+  },
+  "devDependencies": { "vercel": "^50.0.0" }
+}
