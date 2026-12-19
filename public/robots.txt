@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
+Disallow: /metrics
+Disallow: /dashboard
+Disallow: /api/
 Sitemap: https://metriczen.in/sitemap.xml
