@@ -237,3 +237,39 @@ a:hover{color:var(--blue)}
 .vhs-caption{position:absolute;left:clamp(22px,8vw,120px);right:clamp(22px,8vw,120px);bottom:12%;display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:22px;border-top:1px solid #b9ae9d;padding-top:18px}.vhs-caption span{font:700 9px 'DM Sans',sans-serif;letter-spacing:.16em;color:#81786b}.vhs-caption p{font:italic 500 clamp(20px,2.6vw,34px)/1.1 'Newsreader',Georgia,serif;margin:0;max-width:760px}
 .vhs-form-reveal{position:absolute;inset:0;z-index:6;display:grid;place-items:center;pointer-events:none;clip-path:inset(calc((1 - var(--reveal,0))*48%) calc((1 - var(--reveal,0))*38%) round 18px);transform:scale(calc(.62 + var(--reveal,0)*.38));transform-origin:50% 55%}.vhs-paper{width:min(720px,86vw);padding:clamp(26px,5vw,64px);background:#f9f4e9;border:1px solid #c7bba7;box-shadow:0 30px 100px #24180f45;text-align:center;transform:rotate(calc((1 - var(--reveal,0))*-5deg))}.vhs-paper h2{font:500 clamp(36px,5vw,62px)/.95 'Newsreader',Georgia,serif;margin:14px 0}.vhs-paper p{font:15px/1.5 'DM Sans',sans-serif;color:#625b51;margin:0 auto 24px;max-width:48ch}.vhs-paper .btn{pointer-events:auto;background:#b66a3f!important;border-color:#b66a3f!important;color:#fff!important}
 @media(max-width:760px){.vhs-experience{height:460svh}.vhs-sticky{min-height:600px}.vhs-intro{top:12%;left:22px;right:22px}.vhs-intro h1{font-size:clamp(42px,12vw,66px)}.vhs-shelf-scene{top:48%;height:230px;perspective:1000px}.vhs-books{gap:3px}.vhs-book{width:42px}.vhs-spine{padding:10px 3px}.vhs-spine strong{font-size:8px}.vhs-cover{padding:12px}.vhs-cover b{font-size:18px}.vhs-caption{left:22px;right:22px;bottom:12%;grid-template-columns:60px 1fr;gap:12px}.vhs-caption span:last-child{display:none}.vhs-caption p{font-size:21px}.vhs-footer{font-size:7px}.vhs-form-reveal{clip-path:inset(calc((1 - var(--reveal,0))*48%) calc((1 - var(--reveal,0))*8%) round 14px)}}@media(prefers-reduced-motion:reduce){.vhs-experience{height:auto;min-height:100svh}.vhs-sticky{position:relative;height:auto;min-height:100svh}.vhs-book{transform:none!important}.vhs-form-reveal{display:none}}
+
+
+/* Refined shelf: readable active covers, deliberate one-at-a-time falls */
+.vhs-shelf-scene{top:48%;height:clamp(250px,34vh,350px);perspective:1600px}
+.vhs-books{align-items:flex-end;gap:clamp(3px,.45vw,7px);height:100%}
+.vhs-book{flex:0 0 clamp(46px,5.25vw,74px);width:clamp(46px,5.25vw,74px);height:88%;transition:flex-basis .55s cubic-bezier(.2,.75,.2,1),width .55s cubic-bezier(.2,.75,.2,1),height .45s ease,filter .45s ease;will-change:transform}
+.vhs-book.vhs-active{flex-basis:clamp(210px,23vw,310px);width:clamp(210px,23vw,310px);height:100%;z-index:4}
+.vhs-spine{width:100%;padding:14px 5px 12px;overflow:hidden}
+.vhs-book.vhs-active .vhs-spine{width:clamp(46px,5.25vw,74px);transform:rotateY(-90deg) translateZ(1px);transform-origin:right;transition:transform .55s cubic-bezier(.2,.75,.2,1)}
+.vhs-cover{left:0;right:auto;width:100%;padding:clamp(18px,2.2vw,30px);overflow:hidden;transform:rotateY(90deg) translateZ(1px);transition:transform .65s cubic-bezier(.2,.75,.2,1)}
+.vhs-book.vhs-active .vhs-cover{transform:rotateY(0) translateZ(8px)}
+.vhs-book.vhs-active .vhs-cover b{font-size:clamp(25px,3vw,42px);line-height:1.02;max-width:12ch}
+.vhs-book:not(.vhs-active) .vhs-cover{visibility:hidden}
+.vhs-book[style*="--fall: 1"]{pointer-events:none}
+.vhs-book{transition:width .55s cubic-bezier(.2,.75,.2,1),flex-basis .55s cubic-bezier(.2,.75,.2,1),height .45s ease,filter .45s ease,transform .12s linear}
+.vhs-caption{bottom:10%;grid-template-columns:76px minmax(0,1fr) auto;gap:clamp(12px,2vw,24px)}
+.vhs-caption p{font-size:clamp(20px,2.35vw,32px);line-height:1.15}
+.vhs-form-reveal{transition:opacity .35s ease}
+.vhs-paper{border-radius:3px}
+@media(max-width:760px){
+ .vhs-shelf-scene{top:49%;height:220px;perspective:1100px}
+ .vhs-books{gap:2px}
+ .vhs-book{flex-basis:clamp(25px,7vw,40px);width:clamp(25px,7vw,40px);height:82%}
+ .vhs-book.vhs-active{flex-basis:min(48vw,205px);width:min(48vw,205px);height:100%}
+ .vhs-book.vhs-active .vhs-spine{width:clamp(25px,7vw,40px)}
+ .vhs-spine{padding:8px 2px}
+ .vhs-spine strong{font-size:7px;letter-spacing:.06em}
+ .vhs-spine small{font-size:5px}
+ .vhs-cover{padding:14px}
+ .vhs-book.vhs-active .vhs-cover b{font-size:clamp(21px,5.5vw,27px)}
+ .vhs-caption{bottom:9%;grid-template-columns:48px minmax(0,1fr);gap:9px}
+ .vhs-caption p{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){
+ .vhs-book,.vhs-spine,.vhs-cover{transition:none!important}
+}
