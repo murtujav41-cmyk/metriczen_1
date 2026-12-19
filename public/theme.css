@@ -184,3 +184,40 @@ a:hover{color:var(--blue)}
 @media(max-width:850px){.casebook{height:auto;min-height:900px}.casebook-frame{min-height:900px;display:flex;flex-direction:column;align-items:stretch;padding:22px}.casebook-title{position:relative;top:auto;left:auto;font-size:clamp(48px,12vw,76px);margin:0 0 10px}.casebook-book-wrap{order:2;width:min(100%,650px);margin:0 auto;padding:15px 0}.casebook-detective{width:clamp(150px,33vw,240px);max-height:43%;left:-25px;bottom:0;opacity:.9}.casebook-copy{order:3;margin:0 0 90px 0;max-width:580px;padding:18px;background:rgba(44,20,10,.76)}.casebook-copy h2{font-size:clamp(30px,7vw,44px)}.casebook-copy p{font-size:14px}.casebook-controls{bottom:25px;right:22px}.casebook-footnote{bottom:39px;left:22px;max-width:45%;font-size:8px}.casebook-footnote span{display:none}.casebook-stamp{font-size:13px}.casebook-lens{width:70px;border-width:5px}}
 @media(max-width:480px){.casebook{min-height:860px}.casebook-frame{min-height:860px;padding:20px 16px}.casebook-book-wrap{width:112%;margin-left:-6%;margin-top:12px}.casebook-copy{margin-bottom:82px}.casebook-evidence{padding:7px 9px}.casebook-ribbon{padding:6px 16px}.casebook-detective{width:150px;opacity:.55}.casebook-controls{gap:9px}.casebook-controls button{width:36px;height:36px}.casebook-footnote{max-width:40%}}
 @media(prefers-reduced-motion:reduce){.casebook-book,.casebook-pages{transition:none}.casebook-book.turning{animation:none}}
+
+/* Scroll through Case 07, Case 08, Case 09, then return to normal page flow */
+.casebook{height:300svh;min-height:0;overflow:clip}
+.casebook-frame{position:sticky;top:0;height:100svh;min-height:620px;overflow:hidden}
+.casebook-copy .btn,.casebook .btn-primary,.btn-primary{background:#c8793d;color:#fff8ed;border-color:#c8793d;box-shadow:0 8px 22px rgba(104,48,18,.22)}
+.casebook-copy .btn:hover,.casebook .btn-primary:hover,.btn-primary:hover{background:#a9572b;color:#fff;border-color:#a9572b;box-shadow:0 12px 28px rgba(104,48,18,.3)}
+.casebook-controls button{transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.casebook-controls button:not(:disabled):hover{background:#c8793d;border-color:#f6ece0;transform:scale(1.06)}
+@media(max-width:850px){
+ .casebook{height:300svh;min-height:0}
+ .casebook-frame{position:sticky;top:0;height:100svh;min-height:680px;max-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;padding:18px}
+ .casebook-title{position:relative;top:auto;left:auto;flex:0 0 auto;font-size:clamp(42px,10vw,70px);margin:0 0 4px}
+ .casebook-book-wrap{order:2;flex:0 0 auto;width:min(100%,600px);margin:0 auto;padding:6px 0}
+ .casebook-copy{order:3;flex:0 1 auto;margin:0 0 66px 0;max-width:580px;padding:14px 16px;background:rgba(44,20,10,.78)}
+ .casebook-copy h2{font-size:clamp(26px,6vw,38px);margin:7px 0}
+ .casebook-copy p{font-size:12px;line-height:1.35;margin-bottom:6px}
+ .casebook-copy .casebook-prompt{margin-bottom:9px}
+ .casebook-copy .btn{min-height:40px}
+ .casebook-detective{max-height:33%;width:clamp(120px,27vw,210px)}
+ .casebook-controls{bottom:16px;right:18px}
+ .casebook-footnote{bottom:28px;left:18px}
+}
+@media(max-width:480px){
+ .casebook-frame{padding:15px 14px}
+ .casebook-title{font-size:clamp(40px,10.5vw,54px)}
+ .casebook-book-wrap{width:106%;margin-left:-3%;margin-top:4px}
+ .casebook-copy{margin-bottom:58px;padding:12px}
+ .casebook-copy h2{font-size:27px}
+ .casebook-copy p{font-size:11px}
+ .casebook-detective{width:118px;opacity:.48}
+ .casebook-controls{bottom:12px}
+ .casebook-footnote{bottom:25px;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .casebook{height:auto;min-height:0;overflow:visible}
+ .casebook-frame{position:relative;top:auto;height:auto;min-height:900px;max-height:none}
+}
