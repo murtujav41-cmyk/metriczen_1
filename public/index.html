@@ -130,10 +130,10 @@ $("submitPayment").onclick=async()=>{try{await api("/api/payment-submit",{method
  window.mzTrack("page_view");
  document.addEventListener("click",e=>{
   const a=e.target.closest('a[href="#book"]');
-  if(a)window.mzTrack("booking_cta_click",{label:(a.textContent||"").trim().slice(0,80)});
+  if(a){window.mzTrack("booking_cta_click",{label:(a.textContent||"").trim().slice(0,80)});window.mzTrack("booking_modal_open");}
   if(e.target.closest("#calendar .slot"))window.mzTrack("date_selected");
   if(e.target.closest("#slots .slot"))window.mzTrack("slot_selected");
-  if(e.target.closest("#mzNext"))window.mzTrack("booking_modal_open");
+  if(e.target.closest(".upi-app"))window.mzTrack("upi_app_selected",{app:e.target.closest(".upi-app").dataset.app||"other"});\n  if(e.target.closest("#faq summary"))window.mzTrack("faq_opened");
  },true);
  const form=document.getElementById("bookingForm");
  if(form)form.addEventListener("submit",()=>{},true);
