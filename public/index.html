@@ -14,7 +14,7 @@
 <div class="page-progress" id="pageProgress"></div>
 <header class="site-header"><div class="container nav">
 <a class="brand" href="/" aria-label="Metriczen home"><img class="brand-lockup" src="/metriczen-logo.svg" alt="Metriczen · Career clarity for the digital world"></a>
-<nav class="navlinks" aria-label="Main navigation"><a href="/guides/digital-marketing-roadmap-india">Career Guide</a><a href="#approach">The Approach</a><a href="#about">About Vali</a><a href="#faq">FAQs</a></nav>
+<nav class="navlinks" aria-label="Main navigation"><a href="/guides/">Guides</a><a href="#approach">The Approach</a><a href="/about-vali">About Vali</a><a href="#faq">FAQs</a></nav>
 <div class="nav-tools"><label class="language-label" for="siteLanguage">Language</label><select id="siteLanguage" class="language-switch" aria-label="Choose language"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select></div>
 <a class="btn btn-nav" href="#book">Book a Session <span>↗</span></a>
 </div></header>
@@ -71,7 +71,7 @@
 <section class="closing-cta"><div class="container closing-inner"><span class="eyebrow">YOUR NEXT MOVE STARTS HERE</span><h2>You Don't Have to Figure It All Out <i>Alone.</i></h2><p>Bring your questions. Leave with a direction.</p><a class="btn btn-primary" href="#book">Book Your 45-Minute Session · ₹249 ↗</a></div><div class="closing-orbit"></div></section>
 </main>
 <div class="mobile-book-rail"><div><strong>45 min · ₹249</strong><small>1:1 career guidance</small></div><a href="#book" class="btn btn-primary">Book Now ↗</a></div>
-<footer class="site-footer"><div class="container footer-main"><a class="brand footer-brand" href="/"><img class="brand-lockup" src="/metriczen-logo-inverse.svg" alt="Metriczen · Career clarity for the digital world"></a><p>Make Your Next Move Make Sense.</p><div class="footer-links"><a href="/guides/digital-marketing-roadmap-india">Career Guide</a><a href="#approach">Approach</a><a href="/about-vali">About Vali</a><a href="#session">Session</a><a href="#faq">FAQs</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></div><div class="container footer-bottom"><span>© <span id="year"></span> Metriczen · Digital Marketing with Vali</span><span>BUILT AROUND BETTER QUESTIONS.</span></div></footer>
+<footer class="site-footer"><div class="container footer-main"><a class="brand footer-brand" href="/"><img class="brand-lockup" src="/metriczen-logo-inverse.svg" alt="Metriczen · Career clarity for the digital world"></a><p>Make Your Next Move Make Sense.</p><div class="footer-links"><a href="/guides/">Guides</a><a href="#approach">Approach</a><a href="/about-vali">About Vali</a><a href="#session">Session</a><a href="#faq">FAQs</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></div><div class="container footer-bottom"><span>© <span id="year"></span> Metriczen · Digital Marketing with Vali</span><span>BUILT AROUND BETTER QUESTIONS.</span></div></footer>
 <script>
 const $=id=>document.getElementById(id);let selected=null,booking=null,config=null;const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));async function api(url,opts){let r;try{r=await fetch(url,opts)}catch(e){throw Error("Unable to connect. Check your internet connection and try again.")}let d;try{d=await r.json()}catch(e){throw Error("The server returned an unexpected response. Please try again.")}if(!r.ok)throw Error(d.error||"Request failed");return d}
 $("year").textContent=new Date().getFullYear();
