@@ -20,7 +20,7 @@
       ]
     }
   ],
-  "rewrites": [
+  "redirects": [\n    { "source": "/guides/crm-lifecycle-marketing-career-guide", "destination": "/guides/crm-lifecycle-marketing-career", "permanent": true }\n  ],\n  "rewrites": [
     {
       "source": "/dashboard",
       "destination": "/metrics"
