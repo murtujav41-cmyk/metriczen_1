@@ -87,7 +87,7 @@ function makeWorld(){
  // Playground: ramps, cones, boxes and knockable bowling pins.
  const play=new THREE.Group();play.position.set(7,0,23);scene.add(play);box(play,0,.12,0,15,.25,10,"#d8c5a7");const ramp= new THREE.Mesh(new THREE.BoxGeometry(5,.55,4),mat("#e99c83"));ramp.position.set(-3,.6,0);ramp.rotation.z=-.22;ramp.castShadow=true;play.add(ramp);
  for(let i=0;i<8;i++){const cone=new THREE.Mesh(new THREE.ConeGeometry(.36,.9,7),mat("#f0784e"));cone.position.set(-6+(i%4)*3,.58,2+Math.floor(i/4)*-4);cone.castShadow=true;play.add(cone)}
- const pins=[];for(let i=0;i<6;i++){const pin=new THREE.Group();pin.position.set(4+(i%3)*.8,.6,-2+Math.floor(i/3)*.8);cylinder(pin,0,.45,0,.18,.25,.9,"#fff7e8",8);cylinder(pin,0,.89,0,.14,.18,.18,"#e99c83",8);play.add(pin);pins.push(pin)}
+ const pins=[];for(let i=0;i<6;i++){const pin=new THREE.Group();pin.position.set(4+(i%3)*.8,.6,-2+Math.floor(i/3)*.8);cylinder(pin,0,.45,0,.18,.25,.9,"#fff7e8",8);cylinder(pin,0,.89,0,.14,.18,.18,"#e99c83",8);pin.position.x+=7;pin.position.z+=23;pin.userData.pin=true;scene.add(pin);pins.push(pin)}
  // Car body, four wheels, low-poly style.
  carGroup=new THREE.Group();car=new THREE.Group();carGroup.add(car);box(car,0,.55,0,1.45,.55,2.5,"#f0784e");box(car,0,1.02,-.25,1.08,.55,1.15,"#d8edf0");box(car,0,1.1,.88,1.2,.18,.3,"#fff1d6");for(const x of [-.82,.82])for(const z of [-.78,.78]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.22,10),mat("#263747"));w.rotation.z=Math.PI/2;w.position.set(x,.32,z);car.add(w)}
  const roof=box(car,0,1.37,-.25,.92,.12,.95,"#d7f278");roof.material=mat("#d7f278");scene.add(carGroup);carGroup.position.set(0,0,13);
