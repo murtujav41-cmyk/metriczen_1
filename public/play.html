@@ -118,6 +118,6 @@ window.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","Arr
 window.addEventListener("keyup",e=>{if(e.key==="w"||e.key==="W"||e.key==="ArrowUp")setKey("forward",false);if(e.key==="s"||e.key==="S"||e.key==="ArrowDown"||e.key===" ")setKey("brake",false);if(e.key==="a"||e.key==="A"||e.key==="ArrowLeft")setKey("left",false);if(e.key==="d"||e.key==="D"||e.key==="ArrowRight")setKey("right",false)});
 document.querySelectorAll("[data-key]").forEach(btn=>{const k=btn.dataset.key;const on=e=>{e.preventDefault();btn.classList.add("down");setKey(k,true)};const off=e=>{e.preventDefault();btn.classList.remove("down");setKey(k,false)};btn.addEventListener("pointerdown",on);["pointerup","pointercancel","pointerleave"].forEach(ev=>btn.addEventListener(ev,off))});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf)}else if(started){clock?.start();animate()}});
-try{if(!("WebGLRenderingContext"in window))throw Error("WebGL not available");makeWorld();if(reduced){$("hint").textContent="Reduced motion is on. Explore the field guide cards below or turn it off for driving."}}catch(e){fallback()}
+try{if(reduced)throw Error("Reduced motion preference");if(!("WebGLRenderingContext"in window))throw Error("WebGL not available");makeWorld()}catch(e){fallback()}
 </script>
 </body></html>
