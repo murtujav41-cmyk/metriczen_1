@@ -29,10 +29,25 @@
 .about-cta a{display:inline-block;margin-top:10px;background:#d7f278;color:#101a2c;padding:13px 18px;border-radius:4px;font-weight:800;text-decoration:none}
 .about-page a{color:#3558c9;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.about-page{padding:35px 20px 80px}.about-page p,.about-page li{font-size:15px}.about-cta{padding:23px}}
+
+.about-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(230px,.75fr);gap:38px;align-items:center;margin:28px 0 34px}
+.about-photo{margin:0;position:relative;background:#e9e5da;border-radius:10px;overflow:hidden;aspect-ratio:4/5;min-height:280px;display:grid;place-items:center}
+.about-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.about-photo figcaption{position:absolute;left:14px;bottom:14px;background:rgba(16,26,44,.86);color:#fff;padding:8px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.about-timeline{border-top:1px solid #d9d8d1;margin-top:22px}
+.about-milestone{display:grid;grid-template-columns:125px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid #d9d8d1}
+.about-milestone time{font:700 12px 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9a5b3c}
+.about-milestone h3{font:700 18px 'DM Sans',sans-serif;color:#101a2c;margin:0 0 6px}
+.about-milestone p{margin:0}
+.about-achievements{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.about-achievement{background:#f1efe7;padding:20px;border-radius:7px}
+.about-achievement strong{display:block;font:600 27px Georgia,serif;color:#101a2c;letter-spacing:-.04em}
+.about-achievement span{display:block;margin-top:7px;color:#53616d;font-size:13px;line-height:1.6}
+@media(max-width:680px){.about-hero{grid-template-columns:1fr;gap:18px}.about-photo{max-height:440px;aspect-ratio:5/4}.about-milestone{grid-template-columns:1fr;gap:6px}.about-achievements{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"Person","@id":"https://metriczen.in/about-vali#person","name":"Vali","jobTitle":"Digital Marketing Professional and Career Mentor","url":"https://metriczen.in/about-vali","worksFor":{"@id":"https://metriczen.in/#organization"},"knowsAbout":["Performance Marketing","Google Ads","Meta Ads","Lead Generation","CRM Operations","Lifecycle Marketing","Growth Funnels","Analytics","Marketing Tracking"],"knowsLanguage":["English","Telugu","Hindi"],"areaServed":{"@type":"Country","name":"India"}},
+ {"@type":"Person","@id":"https://metriczen.in/about-vali#person","name":"Vali","jobTitle":"Digital Marketing Professional and Career Mentor","url":"https://metriczen.in/about-vali","worksFor":{"@id":"https://metriczen.in/#organization"},"knowsAbout":["Performance Marketing","Google Ads","Meta Ads","Lead Generation","CRM Operations","Lifecycle Marketing","Growth Funnels","Analytics","Marketing Tracking"],"knowsLanguage":["English","Telugu","Hindi"],"award":["NxtWave Rising Talent Award 2025","Multiplier Award 2026"],"areaServed":{"@type":"Country","name":"India"}},
  {"@type":"BreadcrumbList","itemListElement":[
   {"@type":"ListItem","position":1,"name":"Home","item":"https://metriczen.in/"},
   {"@type":"ListItem","position":2,"name":"About Vali","item":"https://metriczen.in/about-vali"}
@@ -42,10 +57,45 @@
 </head>
 <body>
 <header class="legal-header"><div class="container legal-head-inner"><a href="/" aria-label="Metriczen home"><img src="/metriczen-logo.svg" alt="Metriczen"></a><a class="legal-back" href="/">← Back to Metriczen</a></div></header>
-<main class="about-page">
+<main class="about-page">\n
+<div class="about-hero">
+ <div>
+  <div class="guide-kicker">My Story · From Content Writing to Growth Marketing</div>
+  <h1>I didn't start with a marketing playbook. I started with curiosity.</h1>
+  <p class="lead">I'm Vali. My journey into digital marketing began with content writing and a simple ambition: I wanted to push my limits and understand how marketing actually drives business growth.</p>
+  <p class="lead">I moved from writing about ideas to working on campaigns, funnels, lead journeys, CRM systems and the numbers behind business decisions. Metriczen is where I bring those practical lessons into honest career conversations.</p>
+ </div>
+ <figure class="about-photo">
+  <div style="padding:24px;text-align:center;color:#53616d"><strong style="display:block;color:#101a2c;font:500 25px Georgia,serif;margin-bottom:8px">Vali</strong><span>Digital Marketing · Growth · Career Guidance</span><p style="font-size:12px;margin-top:10px">Professional portrait will appear here.</p></div>
+  <figcaption>Vali · Founder, Metriczen</figcaption>
+ </figure>
+</div>
+
+<h2>How my journey started</h2>
+<p>I began on the content side. In 2023, I was working as a content writer, but I knew I wanted to go beyond writing. I wanted to understand why people click, what makes a campaign work, how leads move through a funnel and how marketing activity turns into measurable outcomes. That curiosity pushed me towards digital marketing.</p>
+<p>In September 2024, I started my professional journey in digital marketing as an intern at NxtWave. It was the beginning of learning by doing: understanding campaigns, working with teams, following the customer journey and connecting execution with results.</p>
+<p>I grew through increasingly responsible roles, moving into Junior Associate in December 2024 and then Senior Performance Marketing Associate in October 2025. Over time, my work expanded beyond campaign execution into lead generation, CRM operations, lifecycle communication, funnel optimisation, tracking and growth initiatives.</p>
+<p>That journey taught me something I want every beginner to hear: you do not need to know everything before you start. You need a willingness to learn, the discipline to practise and the patience to build proof of work.</p>
+<h2>Milestones along the way</h2>
+<div class="about-timeline">
+ <div class="about-milestone"><time>2023 · The starting point</time><div><h3>Content writing to marketing</h3><p>Started exploring digital marketing to understand the strategy, audience behaviour and measurable impact behind content and campaigns.</p></div></div>
+ <div class="about-milestone"><time>Sep 2024</time><div><h3>First professional step</h3><p>Joined NxtWave as a digital marketing intern and began learning through live campaign and team workflows.</p></div></div>
+ <div class="about-milestone"><time>Dec 2024</time><div><h3>Junior Associate</h3><p>Moved into a full-time associate role with broader ownership and execution responsibilities.</p></div></div>
+ <div class="about-milestone"><time>Oct 2025</time><div><h3>Senior Performance Marketing Associate</h3><p>Progressed into a senior role, working across performance, lead generation, funnel optimisation and connected marketing operations.</p></div></div>
+ <div class="about-milestone"><time>2026 · Recognition</time><div><h3>Multiplier Award</h3><p>Received company-wide recognition for multiplying revenue through growth-focused work.</p></div></div>
+</div>
+<h2>Work and recognition</h2>
+<div class="about-achievements">
+ <div class="about-achievement"><strong>₹1.5 Cr+</strong><span>Advertising spend managed across performance marketing initiatives.</span></div>
+ <div class="about-achievement"><strong>₹448 Cr</strong><span>Business revenue associated with the growth initiatives I contributed to, as reported from my work.</span></div>
+ <div class="about-achievement"><strong>2025</strong><span>NxtWave Rising Talent Award.</span></div>
+ <div class="about-achievement"><strong>2026</strong><span>Multiplier Award, company-wide recognition for multiplying revenue.</span></div>
+</div>
+<p>My day-to-day experience spans paid acquisition, lead generation, CRM and lifecycle marketing, funnel measurement, campaign operations, UTM tracking and analytics. I care about how these pieces work together, not just how one campaign looks in a dashboard.</p>
+
 <div class="guide-kicker">About the Mentor · Metriczen</div>
-<h1>Talk to a Digital Marketing Mentor Before You Choose Your Next Step.</h1>
-<p class="lead">A private 45-minute mentorship conversation with Vali for students, freshers and career switchers exploring digital marketing in India. Online in Telugu, Hindi or English for ₹249.</p>
+<h1>From Content Writer to Digital Marketer: My Journey, Lessons and Work.</h1>
+<p class="lead">I started with content writing, moved into performance and growth marketing, and built my career by learning through real campaigns and customer journeys. Today, I share those lessons through practical career guidance on Metriczen.</p>
 <p class="lead"><strong>Vali is a digital marketing professional and career mentor at Metriczen.</strong> The focus is simple: help students, freshers and career switchers understand what digital marketing roles involve, identify a realistic starting point and decide what to learn next.</p>
 <div class="about-callout"><strong>The Metriczen approach:</strong> Get clarity before committing to a course. The conversation is about your goals and next steps, not selling a programme or promising a job.</div>
 <h2>What I work across</h2>
