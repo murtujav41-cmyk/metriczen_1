@@ -3,6 +3,7 @@ Allow: /
 Disallow: /api/
 Disallow: /metrics
 Disallow: /dashboard
+Disallow: /admin
 
 User-agent: Googlebot
 Allow: /

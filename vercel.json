@@ -5,9 +5,18 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "DENY" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
       ]
     }
   ],
@@ -16,9 +25,27 @@
       "source": "/guides/crm-lifecycle-marketing-career-guide",
       "destination": "/guides/crm-lifecycle-marketing-career",
       "permanent": true
+    },
+    {
+      "source": "/guides/digital-marketing-roadmap-beginners-india",
+      "destination": "/guides/digital-marketing-roadmap-india",
+      "permanent": true
+    },
+    {
+      "source": "/guides/performance-marketer-india",
+      "destination": "/guides/how-to-become-performance-marketer-india",
+      "permanent": true
+    },
+    {
+      "source": "/mentor",
+      "destination": "/about-vali",
+      "permanent": true
     }
   ],
   "rewrites": [
-    { "source": "/dashboard", "destination": "/metrics" }
+    {
+      "source": "/dashboard",
+      "destination": "/metrics"
+    }
   ]
 }
