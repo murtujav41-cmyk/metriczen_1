@@ -38,7 +38,18 @@
     },
     {
       "source": "/mentor",
-      "destination": "/about-vali",
+      "destination": "/digital-marketing-mentor",
+      "permanent": true
+    },
+    {
+      "source": "/((?!.*).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "metriczen.in"
+        }
+      ],
+      "destination": "https://www.metriczen.in/$1",
       "permanent": true
     }
   ],
