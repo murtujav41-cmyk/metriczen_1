@@ -235,7 +235,8 @@ $("submitPayment").onclick=async()=>{const reference=$("utr").value.trim();if(!b
   let dateNote=document.getElementById('mzSelectedDateNote');
   if(!dateNote){dateNote=document.createElement('div');dateNote.id='mzSelectedDateNote';dateNote.className='notice';slots.parentNode.insertBefore(dateNote,slots)}
   dateNote.textContent='Selected date: '+dayText;
-  const first=slots.querySelector('button:not(:disabled)');if(first)first.focus();
+  const first=slots.querySelector('button:not(:disabled)');if(first){first.focus({preventScroll:true});}
+  requestAnimationFrame(()=>slots.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'}));
  }
  calendar.addEventListener('click',e=>{
   if(e.target.closest('.slot')){slots.hidden=true;slots.setAttribute('aria-hidden','true');next.disabled=false;next.textContent='Continue to Time Slots →';}
