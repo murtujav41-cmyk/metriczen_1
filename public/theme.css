@@ -222,3 +222,14 @@ body{background:var(--paper);color:var(--ink)}
   #calendar,#slots{gap:7px}
   #calendar .slot,#slots .slot{min-height:46px;font-size:12px;padding:9px 6px}
 }
+
+
+/* Booking audit fixes: safe mobile form scrolling and sticky-action clearance */
+@media(max-width:760px){
+  body:has(#mzStepDetails:not(.hidden)) .mobile-book-rail{display:none!important}
+  #mzStepDetails{scroll-margin-top:18px;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+  #bookingForm .field{scroll-margin-block:24px 120px}
+  #bookingForm .field input,#bookingForm .field select,#bookingForm .field textarea{min-height:48px;font-size:16px}
+  #bookingForm>button[type="submit"]{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:4;box-shadow:0 8px 24px #0b142433;margin-bottom:12px}
+  #bookingForm .consent-field{scroll-margin-bottom:120px}
+}
